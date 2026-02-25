@@ -1,0 +1,128 @@
+/* XNN App Styles */
+
+/* Smooth scrolling */
+html {
+  scroll-behavior: smooth;
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: #F4F4F2;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #6E6E73;
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #0B0C10;
+}
+
+/* Selection color */
+::selection {
+  background: rgba(217, 58, 58, 0.2);
+  color: #0B0C10;
+}
+
+/* Focus styles */
+*:focus-visible {
+  outline: 2px solid #D93A3A;
+  outline-offset: 2px;
+}
+
+/* Image loading placeholder */
+img {
+  background: linear-gradient(135deg, #F4F4F2 0%, #E8E8E6 100%);
+}
+
+/* Card hover transitions */
+.xnn-card {
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+/* Button press effect */
+.xnn-btn-primary:active,
+.xnn-btn-secondary:active {
+  transform: scale(0.98);
+}
+
+/* Breaking badge pulse */
+@keyframes pulse-red {
+  0%, 100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.5;
+  }
+}
+
+.animate-pulse-red {
+  animation: pulse-red 2s ease-in-out infinite;
+}
+
+/* Ticker animation */
+@keyframes ticker {
+  0% {
+    transform: translateX(0);
+  }
+  100% {
+    transform: translateX(-50%);
+  }
+}
+
+.animate-ticker {
+  animation: ticker 30s linear infinite;
+}
+
+.animate-ticker:hover {
+  animation-play-state: paused;
+}
+
+/* Responsive typography */
+@media (max-width: 640px) {
+  .xnn-headline {
+    font-size: clamp(32px, 8vw, 44px);
+  }
+  
+  .xnn-headline-2 {
+    font-size: clamp(28px, 6vw, 34px);
+  }
+  
+  .xnn-headline-3 {
+    font-size: clamp(20px, 5vw, 22px);
+  }
+}
+
+/* Print styles */
+@media print {
+  .grain-overlay,
+  nav,
+  footer {
+    display: none !important;
+  }
+  
+  body {
+    background: white !important;
+  }
+}
+
+/* Reduced motion */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+  
+  .animate-ticker {
+    animation: none;
+  }
+}
